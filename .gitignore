@@ -1,0 +1,4 @@
+.env
+caretrack.db
+__pycache__/
+venv/
