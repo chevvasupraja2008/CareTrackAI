@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareTrack AI – Smart Post-Surgery Recovery Assistant</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="auth" style="position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#1e40af,#3b82f6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto">
+ <div class="card" style="width:100%;max-width:400px">
+  <div class="row" style="justify-content:flex-end"><label>🌐 <select class="langsel" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label></div>
+  <h2 style="margin-top:0">💙 CareTrack AI</h2><p class="muted" data-i18n="a_sub"></p>
+  <form id="authform">
+   <label id="nm" style="display:none"><span data-i18n="p_name"></span><input id="a_name"></label>
+   <label><span data-i18n="a_user"></span><input id="a_user" required autocomplete="username"></label>
+   <label><span data-i18n="a_pass"></span><input id="a_pass" type="password" required autocomplete="current-password"></label>
+   <label id="rl" style="display:none"><span data-i18n="a_role"></span><select id="a_role"><option value="patient" data-i18n="role_patient"></option><option value="family" data-i18n="r_family"></option><option value="doctor" data-i18n="r_doctor"></option></select></label>
+   <p id="aerr" style="color:#dc2626;font-weight:600;margin:6px 0"></p>
+   <button type="submit" id="abtn" style="width:100%" data-i18n="login"></button></form>
+  <p class="center"><a href="#" id="swap"></a></p>
+  <p class="muted" style="font-size:13px;margin-bottom:6px" data-i18n="demo_logins"></p>
+  <div class="row"><button type="button" class="ghost" data-demo="patient" data-i18n="role_patient"></button><button type="button" class="ghost" data-demo="family" data-i18n="role_family"></button><button type="button" class="ghost" data-demo="doctor" data-i18n="role_doctor"></button></div>
+ </div></div>
+<header>
+  <div><h1>💙 CareTrack AI</h1><small data-i18n="subtitle"></small></div>
+  <div class="hr">
+    <span id="ai" class="pill">AI…</span>
+    <label>🌐 <select class="langsel"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label>
+    <span id="who" style="font-size:14px"></span><button id="logout" class="ghost" type="button" data-i18n="logout"></button><input type="hidden" id="role" value="patient">
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+ <section id="dashboard"><h2 data-i18n="h_dashboard"></h2><div id="pcard"></div><div id="stats" class="grid"></div>
+  <div class="card"><h3 data-i18n="h_alerts"></h3><div id="alerts"></div></div>
+  <div class="card"><h3 data-i18n="h_recent"></h3><div id="recent"></div></div>
+  <div class="card"><h3 data-i18n="h_lastsum"></h3><div id="lastsum" class="muted"></div></div></section>
+
+ <section id="profile"><h2 data-i18n="h_profile"></h2>
+  <form id="pform" class="card">
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px">
+   <label><span data-i18n="p_name"></span><input id="p_name" type="text"></label>
+   <label><span data-i18n="p_age"></span><input id="p_age" type="number"></label>
+   <label><span data-i18n="p_gender"></span><input id="p_gender" type="text"></label>
+   <label><span data-i18n="p_surgery"></span><input id="p_surgery" type="text"></label>
+   <label><span data-i18n="p_surgeon"></span><input id="p_surgeon" type="text"></label>
+   <label><span data-i18n="p_hospital"></span><input id="p_hospital" type="text"></label>
+   <label><span data-i18n="p_sdate"></span><input id="p_surgery_date" type="date"></label>
+   <label><span data-i18n="p_ddate"></span><input id="p_discharge_date" type="date"></label>
+   <label><span data-i18n="p_allergies"></span><input id="p_allergies" type="text"></label>
+   <label><span data-i18n="p_ename"></span><input id="p_emergency_contact" type="text"></label>
+   <label><span data-i18n="p_ephone"></span><input id="p_emergency_phone" type="tel"></label>
+   </div>
+   <button type="submit" data-i18n="save_profile"></button></form>
+  <div class="card"><h3 data-i18n="h_demo"></h3>
+   <div class="row"><button id="demo" type="button" data-i18n="load_demo"></button><button id="reset" type="button" class="del" data-i18n="clear_all"></button></div>
+   <p class="muted" data-i18n="demo_note"></p></div></section>
+
+ <section id="plan"><h2 data-i18n="h_plan"></h2>
+  <div class="card"><h3 data-i18n="h_paste"></h3>
+   <textarea id="dis" rows="5" data-ph="dis_ph"></textarea>
+   <div class="row"><button id="gen" data-i18n="gen_plan"></button><button id="sample" class="ghost" data-i18n="use_sample"></button></div></div>
+  <div id="planlist"></div></section>
+
+ <section id="log"><h2 data-i18n="h_log"></h2>
+  <form id="logform" class="card">
+   <label><span data-i18n="pain"></span>: <b id="pv">3</b>/10<input type="range" id="pain" min="0" max="10" value="3"></label>
+   <label><span data-i18n="temp"></span><input type="number" id="fever" step="0.1" value="36.8"></label>
+   <label><span data-i18n="swelling"></span><select id="swelling"><option value="None" data-i18n="sw_None"></option><option value="Mild" data-i18n="sw_Mild"></option><option value="Moderate" data-i18n="sw_Moderate"></option><option value="Severe" data-i18n="sw_Severe"></option></select></label>
+   <label><span data-i18n="sleep"></span><input type="number" id="sleep" step="0.5" value="7"></label>
+   <label><span data-i18n="appetite"></span><select id="appetite"><option value="Good" data-i18n="ap_Good"></option><option value="Reduced" data-i18n="ap_Reduced"></option><option value="None" data-i18n="ap_None"></option></select></label>
+   <label><span data-i18n="notes"></span><textarea id="notes" rows="2" data-ph="notes_ph"></textarea></label>
+   <button type="submit" data-i18n="submit_log"></button></form>
+  <div id="logres"></div><div class="card"><h3 data-i18n="h_history"></h3><div id="loghist"></div></div></section>
+
+ <section id="family"><h2 data-i18n="h_family"></h2>
+  <form id="famform" class="card row">
+   <input id="fname" data-ph="f_name" required><input id="frel" data-ph="f_rel"><input id="fphone" data-ph="f_phone">
+   <button data-i18n="add_auth"></button></form>
+  <div id="famlist"></div></section>
+
+ <section id="sos"><h2 data-i18n="h_sos"></h2>
+  <div class="card center"><button id="sosbtn" class="sos" data-i18n="sos_btn"></button>
+   <p class="muted" data-i18n="sos_desc"></p>
+   <div class="row center"><a class="btn" href="tel:112" data-i18n="call112"></a><a class="btn" href="tel:108" data-i18n="call108"></a></div>
+   <div id="sosres"></div></div>
+  <div class="card"><h3 data-i18n="h_requests"></h3><div id="soslist"></div></div></section>
+
+ <section id="doctor"><h2 data-i18n="h_doctor"></h2>
+  <form id="apform" class="card row">
+   <input type="date" id="adate" required><input type="time" id="atime">
+   <select id="amode"><option value="Video" data-i18n="mode_Video"></option><option value="In-person" data-i18n="mode_In-person"></option><option value="Phone" data-i18n="mode_Phone"></option></select>
+   <input id="anote" data-ph="reason_ph"><button data-i18n="schedule"></button></form>
+  <div id="aplist"></div>
+  <div class="card"><button id="sumbtn" data-i18n="gen_summary"></button><div id="sumlist"></div></div></section>
+</main>
+<div id="toast"></div>
+<footer data-i18n="footer"></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script></body></html>
